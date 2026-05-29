@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PostaFacil - Conteudo para pequenos negocios</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#planner" aria-label="PostaFacil">
+        <span class="brand-mark">P</span>
+        <span>
+          <strong>PostaFacil</strong>
+          <small>Conteudo que vende</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Secoes">
+        <button class="nav-button active" data-view="planner" type="button">
+          <span class="icon">▦</span>
+          <span>Planejar</span>
+        </button>
+        <button class="nav-button" data-view="captions" type="button">
+          <span class="icon">T</span>
+          <span>Legendas</span>
+        </button>
+        <button class="nav-button" data-view="reels" type="button">
+          <span class="icon">▶</span>
+          <span>Reels</span>
+        </button>
+        <button class="nav-button" data-view="art" type="button">
+          <span class="icon">◩</span>
+          <span>Artes</span>
+        </button>
+        <button class="nav-button" data-view="plans" type="button">
+          <span class="icon">$</span>
+          <span>Planos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-panel">
+        <span>Produto MVP</span>
+        <strong>R$ 19,90/mês</strong>
+        <p>Comece com geracao simples e evolua para IA real depois.</p>
+      </div>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Para negocios locais</p>
+          <h1>Crie posts, legendas e ideias de Reels sem travar na tela em branco.</h1>
+        </div>
+        <button class="primary-action" id="generateAll" type="button">Gerar semana</button>
+      </header>
+
+      <section class="setup-panel" aria-label="Configuracao do conteudo">
+        <label>
+          Nicho
+          <select id="businessType">
+            <option value="manicure">Manicure</option>
+            <option value="barbearia">Barbearia</option>
+            <option value="personal">Personal trainer</option>
+            <option value="terapeuta">Terapeuta</option>
+            <option value="dentista">Dentista</option>
+            <option value="professor">Professor particular</option>
+            <option value="loja">Loja de bairro</option>
+          </select>
+        </label>
+        <label>
+          Objetivo
+          <select id="goal">
+            <option value="vender">Vender mais</option>
+            <option value="agendar">Conseguir agendamentos</option>
+            <option value="autoridade">Criar autoridade</option>
+            <option value="engajamento">Gerar engajamento</option>
+          </select>
+        </label>
+        <label>
+          Tom
+          <select id="tone">
+            <option value="acolhedor">Acolhedor</option>
+            <option value="profissional">Profissional</option>
+            <option value="divertido">Divertido</option>
+            <option value="direto">Direto</option>
+          </select>
+        </label>
+        <label>
+          Nome do negocio
+          <input id="brandName" type="text" value="Seu Negocio" />
+        </label>
+      </section>
+
+      <section class="metrics" aria-label="Resumo">
+        <article>
+          <span>Semana</span>
+          <strong id="postCount">0</strong>
+          <small>posts planejados</small>
+        </article>
+        <article>
+          <span>Legendas</span>
+          <strong id="captionCount">0</strong>
+          <small>prontas para copiar</small>
+        </article>
+        <article>
+          <span>Reels</span>
+          <strong id="reelCount">0</strong>
+          <small>ideias curtas</small>
+        </article>
+        <article>
+          <span>Artes</span>
+          <strong>3</strong>
+          <small>modelos simples</small>
+        </article>
+      </section>
+
+      <section class="view active" id="planner">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Calendario</p>
+            <h2>Conteudo da semana</h2>
+          </div>
+          <button class="text-button" id="copyCalendar" type="button">Copiar calendario</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="view" id="captions">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Legenda pronta</p>
+            <h2>Copie, ajuste e publique</h2>
+          </div>
+          <button class="text-button" id="copyCaption" type="button">Copiar legenda principal</button>
+        </div>
+        <div class="caption-layout">
+          <article class="caption-card">
+            <h3>Legenda principal</h3>
+            <p id="mainCaption"></p>
+          </article>
+          <article class="caption-card">
+            <h3>Chamadas rapidas</h3>
+            <div id="captionHooks"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="reels">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ideias de video</p>
+            <h2>Reels curtos para gravar hoje</h2>
+          </div>
+        </div>
+        <div class="reel-list" id="reelList"></div>
+      </section>
+
+      <section class="view" id="art">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Arte simples</p>
+            <h2>Modelo de post quadrado</h2>
+          </div>
+          <button class="primary-action" id="downloadArt" type="button">Baixar PNG</button>
+        </div>
+        <div class="art-workspace">
+          <div class="art-controls">
+            <label>
+              Titulo da arte
+              <input id="artTitle" type="text" value="Agenda aberta esta semana" />
+            </label>
+            <label>
+              Chamada
+              <input id="artSubtitle" type="text" value="Reserve seu horario pelo WhatsApp" />
+            </label>
+            <label>
+              Cor
+              <select id="artTheme">
+                <option value="green">Verde</option>
+                <option value="pink">Rosa</option>
+                <option value="blue">Azul</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="postCanvas" width="1080" height="1080" aria-label="Previa da arte"></canvas>
+        </div>
+      </section>
+
+      <section class="view" id="plans">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Assinatura</p>
+            <h2>Planos para vender</h2>
+          </div>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span>Inicial</span>
+            <strong>R$ 19,90</strong>
+            <small>por mes</small>
+            <p>Calendario semanal, legendas e ideias basicas.</p>
+            <button type="button">Comecar</button>
+          </article>
+          <article class="price-card featured">
+            <span>Pro</span>
+            <strong>R$ 29,90</strong>
+            <small>por mes</small>
+            <p>Mais nichos, artes simples e chamadas de venda.</p>
+            <button type="button">Assinar</button>
+          </article>
+          <article class="price-card">
+            <span>Studio</span>
+            <strong>R$ 49,90</strong>
+            <small>por mes</small>
+            <p>Calendario mensal, biblioteca de campanhas e equipe.</p>
+            <button type="button">Ver plano</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
