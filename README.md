@@ -2,6 +2,8 @@
 
 Criador de posts e legendas para Instagram focado em pequenos negocios brasileiros.
 
+Produto criado por MatheusDevPrado.
+
 ## Recursos do MVP
 
 - Calendario semanal de conteudo
